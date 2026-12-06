@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Replica of Exomoon Urability Simulation | Blair Chen</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-cosmicBg text-cosmicInk font-sans antialiased flex flex-col min-h-screen selection:bg-[#c68cff]/40 selection:text-cosmicInk">
+
+  <!-- =========================================================
+       TOP HEADER BANNER (#8cc4ff -> #c68cff)
+       ========================================================= -->
+  <header class="w-full cosmic-banner-gradient border-b-2 border-[#a89eff] py-8 sm:py-10 px-4 sm:px-6 text-center shadow-sm">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-cosmicInk">
+        Replica of Exomoon Urability Simulation
+      </h1>
+      <p class="mt-2 text-sm text-cosmicInk/85 font-semibold">
+        Modeled after the research paper <i><u><a href="https://www.aanda.org/articles/aa/full_html/2025/12/aa56673-25/aa56673-25.html#top_full" target="_blank" rel="noopener noreferrer">Life in the dark: Potential urability of the moons of rogue planets</a></u></i>
+      </p>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT CONTAINER
+       ========================================================= -->
+  <main class="flex-grow w-full max-w-5xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-12">
+
+    <!-- Intro Hook -->
+    <section class="text-center max-w-3xl mx-auto">
+      <p class="text-base sm:text-lg font-bold text-cosmicInk leading-relaxed">
+        Have you ever wondered if life could survive without sunlight?
+        <br>
+        <span class="text-[#7c2ae8]">
+          Explore how tidal heating keeps subsurface oceans liquid on rogue moons ejected into deep space after a supernova.
+        </span>
+      </p>
+    </section>
+
+    <!-- =========================================================
+         SECTION 1: LEARN WITH AN EXAMPLE
+         ========================================================= -->
+    <section aria-labelledby="learn-heading" class="space-y-6">
+      <div>
+        <h2 id="learn-heading" class="text-2xl sm:text-3xl font-extrabold underline decoration-[#000] decoration-3 underline-offset-5 text-cosmicInk tracking-tight">
+          Learn With an Example
+        </h2>
+        <br>
+        <p class="mt-3 text-center text-base sm:text-lg font-bold text-[#4c1d95]">
+          Example Exomoon: Jupiter’s Europa
+        </p>
+      </div>
+      
+      <!-- 3-Column Responsive Grid for Figures 5, 6, and 7 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1: Figure 5 -->
+        <div class="flex flex-col items-center">
+          <div class="w-full cosmic-card rounded-2xl p-2.5">
+            <div class="chart-canvas-wrapper">
+              <canvas id="staticFig5"></canvas>
+            </div>
+          </div>
+          <span class="mt-3 text-base font-bold text-cosmicInk">Figure 5</span>
+        </div>
+
+        <!-- Card 2: Figure 6 -->
+        <div class="flex flex-col items-center">
+          <div class="w-full cosmic-card rounded-2xl p-2.5">
+            <div class="chart-canvas-wrapper">
+              <canvas id="staticFig6"></canvas>
+            </div>
+          </div>
+          <span class="mt-3 text-base font-bold text-cosmicInk">Figure 6</span>
+        </div>
+
+        <!-- Card 3: Figure 7 -->
+        <div class="flex flex-col items-center">
+          <div class="w-full cosmic-card rounded-2xl p-2.5">
+            <div class="chart-canvas-wrapper">
+              <canvas id="staticFig7"></canvas>
+            </div>
+          </div>
+          <span class="mt-3 text-base font-bold text-cosmicInk">Figure 7</span>
+        </div>
+      </div>
+      <br>
+      <!-- What Each Figure Means -->
+      <div class="pt-4 space-y-5 max-w-4xl bg-white/85 rounded-2xl p-6 border border-[#d9d2ff]">
+        <h3 class="text-lg sm:text-xl font-extrabold uppercase tracking-wide text-cosmicInk">
+          WHAT EACH FIGURE MEANS:
+        </h3>
+
+        <div class="space-y-1.5">
+          <h4 class="text-base font-bold underline decoration-[#8cc4ff] decoration-2 underline-offset-4 text-cosmicInk">
+            Figure 5: Specific Tidal Heating vs. Eccentricity
+          </h4>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+            Plots specific tidal heating power against orbital eccentricity on a log-log scale, using Europa’s actual values as the primary benchmark. The light-blue shaded band marks the <strong>urability zone</strong> (<span class="font-mono text-xs bg-[#e6f2ff] text-cosmicInk px-1.5 py-0.5 rounded font-semibold">0.1x – 10x</span> Europa’s heating), while the crimson star pinpoints Europa’s exact eccentricity (<span class="font-mono text-xs bg-[#f3e8ff] text-cosmicInk px-1.5 py-0.5 rounded font-semibold">e = 0.009</span>).
+          </p>
+        </div>
+
+        <div class="space-y-1.5">
+          <h4 class="text-base font-bold underline decoration-[#c68cff] decoration-2 underline-offset-4 text-cosmicInk">
+            Figure 6: Temperature Limits &amp; Urability Strip
+          </h4>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+            Compares pre-explosion stellar irradiation warmth against post-explosion pure tidal surface temperature across thousands of orbital setups color-coded by the original distance from its star (<span class="font-mono text-xs bg-[#e6f2ff] text-cosmicInk px-1.5 py-0.5 rounded font-semibold">10 – 1,000 AU</span>). Dashed threshold lines highlight the <span class="font-semibold text-rose-600">373 K</span> evaporation limit and the <span class="font-semibold text-amber-600">273 K</span> water freezing point.
+          </p>
+        </div>
+
+        <div class="space-y-1.5">
+          <h4 class="text-base font-bold underline decoration-[#8cc4ff] decoration-2 underline-offset-4 text-cosmicInk">
+            Figure 7: Eccentricity Damping Timescale
+          </h4>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+            Measures how many years it takes for tidal friction to circularize a stretched orbit and shut off the "heating engine" across different semi-major axes and tidal quality factors (<span class="font-mono text-xs bg-[#f3e8ff] text-cosmicInk px-1.5 py-0.5 rounded font-semibold">Q_m = 6, 16, 26</span>). Orbits sitting above the horizontal reference lines are good candidates since they have survived longer than the <strong>Age of the Solar System</strong> (<span class="font-mono text-xs">4.54 &times; 10<sup>9</sup> yr</span>) and the <strong>Age of the Universe</strong> (<span class="font-mono text-xs">1.38 &times; 10<sup>10</sup> yr</span>), allowing time for life to develop.
+          </p>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed pt-1">
+            The glowing/bolded curve highlights the most optimal tidal quality factor configuration that sustains orbital eccentricity for the longest time.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-[#d9d2ff]" />
+
+    <!-- =========================================================
+         SECTION 2: APPLY YOUR KNOWLEDGE (INTERACTIVE SANDBOX)
+         ========================================================= -->
+    <section aria-labelledby="apply-heading" class="space-y-6">
+      <div>
+        <h2 id="apply-heading" class="text-2xl sm:text-3xl font-extrabold underline decoration-[#000] decoration-3 underline-offset-5 text-cosmicInk tracking-tight">
+          Apply Your Knowledge
+        </h2>
+        <p class="mt-1.5 text-sm sm:text-base text-slate-700 font-medium">
+          Put your exomoon to the test for urability by changing these sliders to fit its conditions!
+        </p>
+      </div>
+
+      <!-- Quick Presets Bar -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#4c1d95] mr-1">Quick Presets:</span>
+        <button type="button" id="preset-orable" class="px-3.5 py-1.5 text-xs sm:text-sm font-bold rounded-full bg-[#dcfce7] text-emerald-950 border-2 border-emerald-400 hover:bg-emerald-100 transition cursor-pointer shadow-xs">
+          ⭐ Guaranteed Urable
+        </button>
+        <button type="button" id="preset-europa" class="px-3.5 py-1.5 text-xs sm:text-sm font-bold rounded-full bg-[#e0efff] text-cosmicInk border-2 border-[#8cc4ff] hover:bg-[#8cc4ff]/40 transition cursor-pointer shadow-xs">
+          Reset to Europa
+        </button>
+        <button type="button" id="preset-frozen" class="px-3.5 py-1.5 text-xs sm:text-sm font-bold rounded-full bg-sky-50 text-sky-900 border-2 border-sky-300 hover:bg-sky-100 transition cursor-pointer shadow-xs">
+          Frozen Cold Rogue
+        </button>
+        <button type="button" id="preset-super-io" class="px-3.5 py-1.5 text-xs sm:text-sm font-bold rounded-full bg-rose-50 text-rose-900 border-2 border-rose-300 hover:bg-rose-100 transition cursor-pointer shadow-xs">
+          Super-Io / Boiled
+        </button>
+      </div>
+
+      <!-- Interactive Controls + Live Carousel Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left Column: 4 Interactive Sliders -->
+        <div class="lg:col-span-5 cosmic-card rounded-2xl p-6 space-y-6">
+          <!-- Slider 1: Mass of Planet -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="slider-mp" class="text-sm sm:text-base font-bold text-cosmicInk">
+                Mass of Planet <span class="text-xs font-normal text-slate-500"><br>(in terms of Jupiter's mass)</span>
+              </label>
+              <div class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#e3f1ff] border border-[#8cc4ff]">
+                <input id="val-mp" type="number" min="0.01" max="10" step="0.01" value="1.0" class="font-mono text-xs sm:text-sm font-bold text-cosmicInk bg-transparent w-16 text-right outline-none" />
+                <span class="font-mono text-xs sm:text-sm font-bold text-cosmicInk">M<sub>Jup</sub></span>
+              </div>
+            </div>
+            <input id="slider-mp" type="range" min="0.01" max="10" step="0.01" value="1.0" class="custom-slider" />
+            <div class="flex justify-between text-[11px] font-mono text-slate-500">
+              <span>0.01 M<sub>Jup</sub></span>
+              <span>5.0 M<sub>Jup</sub></span>
+              <span>10 M<sub>Jup</sub></span>
+            </div>
+          </div>
+
+          <!-- Slider 2: Mass of Moon -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="slider-mm" class="text-sm sm:text-base font-bold text-cosmicInk">
+                Mass of Moon <span class="text-xs font-normal text-slate-500"><br>(in terms of Europa's mass)</span>
+              </label>
+              <div class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#f2e6ff] border border-[#c68cff]">
+                <input id="val-mm" type="number" min="0.1" max="10" step="0.05" value="1.0" class="font-mono text-xs sm:text-sm font-bold text-cosmicInk bg-transparent w-16 text-right outline-none" />
+                <span class="font-mono text-xs sm:text-sm font-bold text-cosmicInk">M<sub>Eur</sub></span>
+              </div>
+            </div>
+            <input id="slider-mm" type="range" min="0.1" max="10" step="0.05" value="1.0" class="custom-slider" />
+            <div class="flex justify-between text-[11px] font-mono text-slate-500">
+              <span>0.1 M<sub>Eur</sub></span>
+              <span>5.0 M<sub>Eur</sub></span>
+              <span>10 M<sub>Eur</sub></span>
+            </div>
+          </div>
+
+          <!-- Slider 3: Eccentricity -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="slider-em" class="text-sm sm:text-base font-bold text-cosmicInk">
+                Eccentricity <span class="text-xs font-normal text-slate-500"><br>(e<sub>m</sub>)</span>
+              </label>
+              <div class="flex items-center px-2 py-1 rounded-lg bg-[#e3f1ff] border border-[#8cc4ff]">
+                <input id="val-em" type="number" min="0.0001" max="0.1" step="0.0005" value="0.009" class="font-mono text-xs sm:text-sm font-bold text-cosmicInk bg-transparent w-20 text-center outline-none" />
+              </div>
+            </div>
+            <input id="slider-em" type="range" min="-4" max="-1" step="0.005" value="-2.045757" class="custom-slider" />
+            <div class="flex justify-between text-[11px] font-mono text-slate-500">
+              <span>0.0001</span>
+              <span>0.009</span>
+              <span>0.100</span>
+            </div>
+          </div>
+
+          <!-- Slider 4: Distance from Sun (Pre-explosion) -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="slider-ap" class="text-sm sm:text-base font-bold text-cosmicInk">
+                Distance from Sun <span class="text-xs font-normal text-slate-500"><br>(a<sub>p</sub> - AU)</span>
+              </label>
+              <div class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#f2e6ff] border border-[#c68cff]">
+                <input id="val-ap" type="number" min="10" max="1000" step="5" value="350" class="font-mono text-xs sm:text-sm font-bold text-cosmicInk bg-transparent w-14 text-right outline-none" />
+                <span class="font-mono text-xs sm:text-sm font-bold text-cosmicInk">AU</span>
+              </div>
+            </div>
+            <input id="slider-ap" type="range" min="10" max="1000" step="5" value="350" class="custom-slider" />
+            <div class="flex justify-between text-[11px] font-mono text-slate-500">
+              <span>10 AU</span>
+              <span>500 AU</span>
+              <span>1,000 AU</span>
+            </div>
+          </div>
+          <br>
+          <p class="mt-1.5 text-sm sm:text-base text-purple-700 font-medium", style="text-align: center;">
+            	<i>~ Try to aim for a SAMPLE SUCCESS Rate of 12% or above ~ </i>
+          </p>
+        </div>
+
+        <!-- Right Column: Interactive Graph Carousel + Dynamic Verdict Badge -->
+        <div class="lg:col-span-7 space-y-4">
+          <!-- Interactive Carousel Container -->
+          <div id="carousel-container" class="cosmic-card rounded-2xl p-3 sm:p-4 relative select-none">
+            <!-- Top Active Graph Indicator Header -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2 px-1">
+              <span id="carousel-figure-tag" class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-gradient-to-r from-[#8cc4ff]/40 to-[#c68cff]/40 text-cosmicInk w-fit">
+                Interactive View &bull; Figure 5
+              </span>
+              <span class="text-xs text-slate-500">Live marker tracks your sliders</span>
+            </div>
+
+            <!-- Canvas Area -->
+            <div class="carousel-canvas-wrapper rounded-xl overflow-hidden bg-white border border-[#e3deff] relative">
+              <canvas id="interactiveCanvas"></canvas>
+              <!-- Floating Monte Carlo Button (Top Right of Plot Area, clear of all labels & colorbar) -->
+              <button type="button" id="btn-run-monte-carlo" class="absolute top-7 right-7 z-6 hidden px-3 py-1.5 text-xs font-bold rounded-xl bg-purple-600 text-white hover:bg-purple-700 active:scale-95 transition cursor-pointer shadow-md border border-purple-400/50">
+                ▶ Run Monte Carlo Sweep
+              </button>
+            </div>
+
+            <!-- Carousel Controls -->
+            <div class="mt-3 flex items-center justify-between px-1">
+              <button type="button" id="carousel-prev" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#e6f2ff] text-cosmicInk border border-[#8cc4ff] hover:bg-[#8cc4ff]/40 transition cursor-pointer">
+                &larr; Prev
+              </button>
+
+              <!-- 3 Dots Indicator -->
+              <div class="flex items-center gap-2.5" role="tablist" aria-label="Select simulation graph">
+                <button type="button" data-slide="0" aria-label="Figure 5" class="carousel-dot w-3 h-3 rounded-full bg-[#6d28d9] ring-2 ring-[#c68cff] transition cursor-pointer"></button>
+                <button type="button" data-slide="1" aria-label="Figure 6" class="carousel-dot w-3 h-3 rounded-full bg-[#cbd5e1] hover:bg-[#8cc4ff] transition cursor-pointer"></button>
+                <button type="button" data-slide="2" aria-label="Figure 7" class="carousel-dot w-3 h-3 rounded-full bg-[#cbd5e1] hover:bg-[#8cc4ff] transition cursor-pointer"></button>
+              </div>
+
+              <button type="button" id="carousel-next" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#f1e4ff] text-cosmicInk border border-[#c68cff] hover:bg-[#c68cff]/40 transition cursor-pointer">
+                Next &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Urability Status Badge + 5 Telemetry Readouts -->
+          <div id="status-card" class="rounded-2xl p-5 border-2 transition-all duration-200 bg-emerald-50 border-emerald-400 text-emerald-950 shadow-sm">
+            <div class="flex items-start gap-3">
+              <span id="status-icon" class="text-2xl leading-none mt-0.5" aria-hidden="true">&#10024;</span>
+              <div class="space-y-1">
+                <h3 id="status-title" class="text-base sm:text-lg font-extrabold tracking-tight">
+                  STATUS: URABLE! (SUBSURFACE OCEAN SUSTAINABLE)
+                </h3>
+                <p id="status-desc" class="text-xs sm:text-sm font-medium opacity-90 leading-relaxed">
+                  Sweet spot achieved! Tidal heating stays between 0.1x–10x Europa, water survives pre-explosion, and the orbit lasts billions of years.
+                </p>
+              </div>
+            </div>
+
+            <!-- 5-Box Telemetry Grid -->
+            <div class="mt-4 pt-3.5 border-t border-current/15 grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center">
+              <div class="bg-white/65 rounded-xl py-2 px-1.5">
+                <div class="text-[10px] font-bold uppercase tracking-wider opacity-75">Tidal Power</div>
+                <div id="metric-power" class="mt-0.5 font-mono text-xs sm:text-sm font-extrabold">1.00x Eur</div>
+              </div>
+              <div class="bg-white/65 rounded-xl py-2 px-1.5">
+                <div class="text-[10px] font-bold uppercase tracking-wider opacity-75">Pre-Exp Temp</div>
+                <div id="metric-tpre" class="mt-0.5 font-mono text-xs sm:text-sm font-extrabold">163.3 K</div>
+              </div>
+              <div class="bg-white/65 rounded-xl py-2 px-1.5">
+                <div class="text-[10px] font-bold uppercase tracking-wider opacity-75">Post-Exp Temp</div>
+                <div id="metric-tpost" class="mt-0.5 font-mono text-xs sm:text-sm font-extrabold">50.1 K</div>
+              </div>
+              <div class="bg-white/65 rounded-xl py-2 px-1.5">
+                <div class="text-[10px] font-bold uppercase tracking-wider opacity-75">Damping &tau;<sub>e</sub></div>
+                <div id="metric-tau" class="mt-0.5 font-mono text-xs sm:text-sm font-extrabold">3.5e+11 yr</div>
+              </div>
+              <!-- Replace the Population Check telemetry box with this -->
+              <div id="metric-population-container" class="bg-white/65 rounded-xl py-2 px-1.5 col-span-2 sm:col-span-1 transition-colors duration-200">
+                <div class="text-[10px] font-bold uppercase tracking-wider opacity-75">SAMPLE SUCCESS</div>
+                <div id="metric-population" class="mt-0.5 font-mono text-xs sm:text-sm font-extrabold text-purple-700">0.0%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CALLOUT BOX (Colorful #8cc4ff & #c68cff Pastel Card)
+         ========================================================= -->
+    <section aria-label="Build Article Callout">
+      <div class="cosmic-callout-surface rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 shadow-sm">
+        <!-- Lightbulb Icon -->
+        <div class="flex-shrink-0 w-14 h-14 rounded-2xl bg-white/90 border-2 border-[#c68cff] flex items-center justify-center text-[#6d28d9] shadow-xs">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+        </div>
+
+        <div class="text-center sm:text-left">
+          <h3 class="text-base sm:text-lg font-extrabold text-cosmicInk">
+            Still haven’t gotten enough knowledge?
+          </h3>
+          <p class="mt-1 text-sm sm:text-base font-semibold text-cosmicInk/90 leading-relaxed">
+            Click <a href="https://google.com" class="underline decoration-[#6d28d9] decoration-2 underline-offset-4 text-[#5b21b6] hover:text-[#3b0764] font-extrabold">here</a> for my Build Article to learn all about the components of this simulation, along with my journey creating it!
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER (#c68cff -> #8cc4ff Gradient)
+       ========================================================= -->
+  <footer class="w-full cosmic-footer-gradient border-t-2 border-[#a89eff] py-6 px-4 sm:px-8 mt-auto">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-4 sm:gap-8 text-sm sm:text-base font-bold text-cosmicInk">
+        <span>Blair Chen</span>
+        <span>TKS Innovator ’26 – ’27</span>
+      </div>
+
+      <!-- Social / Portfolio Icons -->
+      <div class="flex items-center gap-3.5">
+        <!-- GitHub -->
+        <a href="https://github.com/blair-da-capy3" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-10 h-10 rounded-full bg-white/85 border-2 border-cosmicInk/80 flex items-center justify-center text-cosmicInk hover:bg-white hover:scale-105 transition">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+          </svg>
+        </a>
+
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/in/blair-chen-4a0a7b414/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-full bg-white/85 border-2 border-cosmicInk/80 flex items-center justify-center text-cosmicInk hover:bg-white hover:scale-105 transition">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+          </svg>
+        </a>
+
+        <!-- Portfolio / Link -->
+        <a href="https://blair-chen-portfolio.lovable.app" target="_blank" rel="noopener noreferrer" aria-label="Project Link" class="w-10 h-10 rounded-full bg-white/85 border-2 border-cosmicInk/80 flex items-center justify-center text-cosmicInk hover:bg-white hover:scale-105 transition">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
